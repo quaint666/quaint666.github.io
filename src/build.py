@@ -3,7 +3,7 @@
 Run: python3 -I src/build.py PATH_TO_A_GOM_CHECKOUT  (needs `npm ci` done in its src/Gom.Web).
 [[tiếng Việt||English]] in the template is the pair of words; %NAME% is filled from below.
 """
-import base64, json, pathlib, re, subprocess, sys
+import base64, html, json, pathlib, re, subprocess, sys
 
 src = pathlib.Path(__file__).resolve().parent
 site, assets = src.parent, src / 'assets'
@@ -43,3 +43,26 @@ for n, (lang, out) in enumerate([('vi', 'index.html'), ('en', 'en/index.html')])
     page = re.sub(r'\[\[((?:(?!\[\[).)*?)\|\|(.*?)\]\]', lambda m: m.group(n + 1), head, flags=re.S) + '<script>' + script
     (site / out).parent.mkdir(exist_ok=True)
     (site / out).write_text(page, encoding='utf-8')
+
+# The setup page, in the landing page's look; its browser and iPhone steps are Gom's own setup guide, so the two cannot drift.
+words = subprocess.run(['node', '--input-type=module', '-e', """
+import { build } from 'esbuild';
+const out = {};
+for (const [code, name] of [['vi', 'vi'], ['en', 'en']]) {
+  const { outputFiles } = await build({ entryPoints: [`Scripts/strings/${name}.ts`], bundle: true, format: 'esm', write: false });
+  const words = (await import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].contents).toString('base64')}`))[name];
+  out[code] = { web: words.help.web.items, iphone: words.help.iphone };
+}
+process.stdout.write(JSON.stringify(out));
+"""], cwd=gom / 'src/Gom.Web', capture_output=True, text=True, check=True).stdout
+words = json.loads(words)
+style = template[template.index('<style>') + len('<style>'):template.index('</style>')]
+logo = re.search(r'fill-rule="evenodd" d="([^"]+)"', template).group(1)
+setup = (src / 'setup.template.html').read_text(encoding='utf-8')
+items = lambda rows: ''.join(f'<li>{html.escape(row, quote=False)}</li>' for row in rows)
+for n, (lang, out) in enumerate([('vi', 'setup/index.html'), ('en', 'en/setup/index.html')]):
+    page = re.sub(r'\[\[((?:(?!\[\[).)*?)\|\|(.*?)\]\]', lambda m: m.group(n + 1), setup, flags=re.S)
+    values.update(STYLE=fill(style), LOGO=logo, WEB=items(words[lang]['web']), IPHONE=items(words[lang]['iphone']['items']),
+                  IPHONE_HEADING=words[lang]['iphone']['heading'])
+    (site / out).parent.mkdir(parents=True, exist_ok=True)
+    (site / out).write_text(fill(page), encoding='utf-8')

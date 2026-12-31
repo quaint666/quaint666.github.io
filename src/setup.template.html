@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="[[vi||en]]">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[[Cài đặt Gom||Set up Gom]]</title>
+<meta name="description" content="[[Mở Gom trên trình duyệt, hoặc cài ứng dụng trên máy tính hoặc điện thoại.||Open Gom in your browser, or install the app on your computer or phone.]]">
+<link rel="canonical" href="%BASE%[[setup/||en/setup/]]">
+<link rel="alternate" hreflang="vi" href="%BASE%setup/">
+<link rel="alternate" hreflang="en" href="%BASE%en/setup/">
+<style>%STYLE%
+.guide { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+.guide h1 { font-size: clamp(28px, 6vw, 40px); margin: 28px 0 8px; }
+.guide h2 { font-size: 20px; margin: 0 0 8px; }
+.guide h3 { font-size: 16px; margin: 14px 0 4px; }
+.guide .card { margin: 16px 0; padding: 18px; }
+.guide ul { padding-left: 20px; } .guide li { margin: 6px 0; }
+.guide code { display: block; background: var(--soft); border-radius: 12px; padding: 10px 12px; margin: 8px 0; font-size: 14px; overflow-wrap: anywhere; user-select: all; }
+.guide a { color: var(--link); font-weight: 600; } .guide a.ask { color: #fff; }
+.lede { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="gate" aria-hidden="true"></div>
+<header class="guide" style="padding-top:10px">
+  <a class="home" href="[[../||../]]" style="text-decoration:none;color:var(--text)"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="23" style="fill:var(--btn)"/><path fill="#fff" fill-rule="evenodd" d="%LOGO%"/></svg>Gom</a>
+  <a href="[[../en/setup/||../../setup/]]" hreflang="[[en||vi]]">[[English||Tiếng Việt]]</a>
+</header>
+<main class="guide">
+  <h1>[[Cài đặt Gom||Set up Gom]]</h1>
+  <p class="lede">[[Mở Gom trên trình duyệt, hoặc cài ứng dụng trên máy tính hoặc điện thoại.||Open Gom in your browser, or install the app on your computer or phone.]]</p>
+  <section class="card">
+    <h2>[[Trước tiên||First]]</h2>
+    <p>[[Bấm "Xin tham gia", tạo tài khoản và ghi chú để gomowner biết bạn là ai, rồi đợi để được duyệt.||Press "Ask to join", make an account, leave a note so gomowner knows who you are, then wait to be approved.]]</p>
+    <p style="margin-top:10px"><a class="ask" href="%JOIN%">[[Xin tham gia||Ask to join]]</a></p>
+  </section>
+  <section class="card">
+    <h2>[[1. Trình duyệt||1. Browser]]</h2>
+    <ul>%WEB%</ul>
+    <h3>%IPHONE_HEADING%</h3>
+    <ul>%IPHONE%</ul>
+  </section>
+  <section class="card">
+    <h2>[[2. Máy tính||2. Desktop]]</h2>
+    <h3>Linux</h3>
+    <p>[[Chạy dòng này trong cửa sổ dòng lệnh:||Run this line in a terminal:]]</p>
+    <code>curl -fsSL https://quaint666.github.io/gom/install.sh | sh</code>
+    <p>[[Mở lần đầu thì nhập địa chỉ:||On first opening, enter this address:]]</p>
+    <code>%JOIN%</code>
+    <p><a href="https://quaint666.github.io/gom/">[[Cách khác để cài||Other ways to install]]</a></p>
+    <h3>Windows</h3>
+    <p>[[Đang làm, sẽ có trên Microsoft Store.||In progress, coming to the Microsoft Store.]]</p>
+  </section>
+  <section class="card">
+    <h2>[[3. Điện thoại||3. Mobile]]</h2>
+    <p>[[Ứng dụng Android đang thử nghiệm nội bộ. Bạn xin tham gia trên web trước; được duyệt rồi thì nhắn mình địa chỉ Gmail bạn dùng trên Google Play, mình thêm vào và gửi đường dẫn cài.||The Android app is in internal testing. Ask to join on the web first. Once approved, send me the Gmail address you use on Google Play, and I'll add you and send the install link.]]</p>
+  </section>
+  <section class="card">
+    <h2>[[Không nhận được thông báo?||No notifications?]]</h2>
+    <ul>
+      <li>[[Trong Gom, vào Cài đặt › Thông báo và bật.||In Gom, turn them on under Settings › Notifications.]]</li>
+      <li>[[Trình duyệt đã chặn: bấm biểu tượng cạnh địa chỉ trang, chọn Cho phép.||Blocked by the browser: press the icon beside the address and choose Allow.]]</li>
+      <li>[[iPhone: mở Gom từ biểu tượng trên màn hình chính, không phải từ Safari.||iPhone: open Gom from its Home Screen icon, not from Safari.]]</li>
+      <li>[[Android: đặt pin của ứng dụng thành Không hạn chế.||Android: set the app's battery use to Unrestricted.]]</li>
+    </ul>
+  </section>
+</main>
+<footer><span><a href="[[../||../]]">[[Về trang chính||Back to the front page]]</a></span></footer>
+<script>try { const t = localStorage.getItem(`gom-page-theme`); if (t) document.documentElement.dataset.theme = t; } catch { /* storage refused: the system's choice stands */ }</script>
+</body>
+</html>
