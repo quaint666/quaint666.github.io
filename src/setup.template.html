@@ -16,7 +16,8 @@
 .guide .card { margin: 16px 0; padding: 18px; }
 .guide ul { padding-left: 20px; } .guide li { margin: 6px 0; }
 .guide code { display: block; background: var(--soft); border-radius: 12px; padding: 10px 12px; margin: 8px 0; font-size: 14px; overflow-wrap: anywhere; user-select: all; }
-.guide a { color: var(--link); font-weight: 600; } .guide a.ask { color: #fff; }
+.guide header, header.guide { gap: 8px; }
+.pill-link { display: inline-flex; align-items: center; min-height: 40px; padding: 0 20px; border-radius: 999px; background: var(--soft); color: var(--text); font-weight: 600; font-size: 14px; text-decoration: none; }
 .lede { color: var(--muted); }
 </style>
 </head>
@@ -24,7 +25,13 @@
 <div class="gate" aria-hidden="true"></div>
 <header class="guide" style="padding-top:10px">
   <a class="home" href="[[../||../]]" style="text-decoration:none;color:var(--text)"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="23" style="fill:var(--btn)"/><path fill="#fff" fill-rule="evenodd" d="%LOGO%"/></svg>Gom</a>
-  <a href="[[../en/setup/||../../setup/]]" hreflang="[[en||vi]]">[[English||Tiếng Việt]]</a>
+  <nav class="seg" id="lang" style="--at:[[0||1]]" aria-label="[[Ngôn ngữ||Language]]">
+    <a href="[[./||../../setup/]]" hreflang="vi" lang="vi" aria-current="[[true||false]]"><span class="long">Tiếng Việt</span><span class="short">VI</span></a>
+    <a href="[[../en/setup/||./]]" hreflang="en" lang="en" aria-current="[[false||true]]"><span class="long">English</span><span class="short">EN</span></a>
+  </nav>
+  <div class="seg" id="theme" role="group" aria-label="[[Sáng hoặc tối||Light or dark]]">
+    <button type="button" data-v="light" aria-label="[[Sáng||Light]]"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.500 1.5M17.500 17.5 19 19M19 5l-1.500 1.5M6.500 17.5 5 19"/></svg></button><button type="button" data-v="dark" aria-label="[[Tối||Dark]]"><svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.5Z"/></svg></button>
+  </div>
 </header>
 <main class="guide">
   <h1>[[Cài đặt Gom||Set up Gom]]</h1>
@@ -47,7 +54,7 @@
     <code>curl -fsSL https://quaint666.github.io/gom/install.sh | sh</code>
     <p>[[Mở lần đầu thì nhập địa chỉ:||On first opening, enter this address:]]</p>
     <code>%JOIN%</code>
-    <p><a href="https://quaint666.github.io/gom/">[[Cách khác để cài||Other ways to install]]</a></p>
+    <p><a class="pill-link" href="https://quaint666.github.io/gom/">[[Cách khác để cài||Other ways to install]]</a></p>
     <h3>Windows</h3>
     <p>[[Đang làm, sẽ có trên Microsoft Store.||In progress, coming to the Microsoft Store.]]</p>
   </section>
@@ -65,7 +72,14 @@
     </ul>
   </section>
 </main>
-<footer><span><a href="[[../||../]]">[[Về trang chính||Back to the front page]]</a></span></footer>
-<script>try { const t = localStorage.getItem(`gom-page-theme`); if (t) document.documentElement.dataset.theme = t; } catch { /* storage refused: the system's choice stands */ }</script>
+<footer><a class="pill-link" href="[[../||../]]">[[Về trang chính||Back to the front page]]</a></footer>
+<script>
+const root = document.documentElement, theme = document.getElementById(`theme`);
+const show = (v) => { root.dataset.theme = v; theme.style.setProperty(`--at`, v === `dark` ? 1 : 0); for (const b of theme.children) b.setAttribute(`aria-pressed`, String(b.dataset.v === v)); };
+let kept = null;
+try { kept = localStorage.getItem(`gom-page-theme`); } catch { /* storage refused: the system's choice stands */ }
+show(kept ?? (matchMedia(`(prefers-color-scheme: dark)`).matches ? `dark` : `light`));
+for (const b of theme.children) b.onclick = () => { show(b.dataset.v); try { localStorage.setItem(`gom-page-theme`, b.dataset.v); } catch { /* private window */ } };
+</script>
 </body>
 </html>
