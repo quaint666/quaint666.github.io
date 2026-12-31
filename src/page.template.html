@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="[[vi||en]]" data-pair="ngoc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[[Gom: một chỗ nhỏ để cùng nhau trò chuyện||Gom: a small place where people chat]]</title>
+<meta name="description" content="[[Gom là ứng dụng nhắn tin cho gia đình, bạn bè và hội nhóm nhỏ. Không quảng cáo, không theo dõi.||Gom is a chat app for family, friends and small groups. No ads, no tracking.]]">
+<link rel="canonical" href="%BASE%[[||en/]]">
+<link rel="alternate" hreflang="vi" href="%BASE%"><link rel="alternate" hreflang="en" href="%BASE%en/">
+<meta property="og:type" content="website"><meta property="og:url" content="%BASE%[[||en/]]">
+<meta property="og:title" content="Gom"><meta property="og:description" content="[[Một chỗ nhỏ để cùng nhau trò chuyện.||A small place where people chat.]]">
+<meta property="og:image" content="%BASE%card-[[vi||en]].png">
+<link rel="icon" href="data:,">
+<style>
+@font-face { font-family: BVP; src: url(%REGULAR%); font-weight: 400; }
+@font-face { font-family: BVP; src: url(%SEMI%); font-weight: 600; }
+@font-face { font-family: BVP; src: url(%BOLD%); font-weight: 700; }
+:root { color-scheme: light dark; --bg: light-dark(#F5ECDC, #101818); --surface: light-dark(#FDF9F1, #1E2B2A); --soft: light-dark(#EADFCB, #2B3C3A); --text: light-dark(#26231F, #F0F4F1);
+  --muted: light-dark(#5E574D, #B3C2BE); --line: light-dark(#E4D8C2, #314140); --wall: light-dark(#DCEFE6, #101818); --pat: light-dark(#C0DED1, #223130); --btn: #2F6F66; --link: light-dark(#2F6F66, #80C2B5); }
+:root[data-theme=light] { color-scheme: light; } :root[data-theme=dark] { color-scheme: dark; }
+[data-pair=ngoc] { --wall: light-dark(#DCEFE6, #101818); --pat: light-dark(#C0DED1, #223130); --btn: #2F6F66; --link: light-dark(#2F6F66, #80C2B5); }
+[data-pair=la] { --bg: light-dark(#F5ECDC, #111810); --surface: light-dark(#FDF9F1, #202B1E); --soft: light-dark(#EADFCB, #2E3D2C); --line: light-dark(#E4D8C2, #344331); --wall: light-dark(#DFEDDC, #111810); --pat: light-dark(#C6DCC1, #233021); --btn: #3D6B35; --link: light-dark(#3D6B35, #9CCB8E); }
+[data-pair=troi] { --bg: light-dark(#F5ECDC, #0F171F); --surface: light-dark(#FDF9F1, #1C2936); --soft: light-dark(#EADFCB, #2A3A4B); --line: light-dark(#E4D8C2, #2F4152); --wall: light-dark(#DDE8F0, #0F171F); --pat: light-dark(#C3D6E4, #1F2D3D); --btn: #2C5F88; --link: light-dark(#2C5F88, #8FC1E8); }
+[data-pair=man] { --bg: light-dark(#F5ECDC, #1A1218); --surface: light-dark(#FDF9F1, #2D212B); --soft: light-dark(#EADFCB, #402F3C); --line: light-dark(#E4D8C2, #473542); --wall: light-dark(#F0DFE9, #1A1218); --pat: light-dark(#E2C6D5, #30252E); --btn: #7B3B6A; --link: light-dark(#7B3B6A, #E2A7D1); }
+[data-pair=nghe] { --bg: light-dark(#F5ECDC, #19150A); --surface: light-dark(#FDF9F1, #2C2515); --soft: light-dark(#EADFCB, #3E341E); --line: light-dark(#E4D8C2, #453A22); --wall: light-dark(#F2E6C4, #19150A); --pat: light-dark(#E4D29E, #2F2817); --btn: #7C5A0E; --link: light-dark(#7C5A0E, #E0BC6A); }
+[data-pair=son] { --bg: light-dark(#F5ECDC, #1A1110); --surface: light-dark(#FDF9F1, #2E1F1D); --soft: light-dark(#EADFCB, #402C29); --line: light-dark(#E4D8C2, #47322F); --wall: light-dark(#F6DFD9, #1A1110); --pat: light-dark(#EBC6BE, #33221F); --btn: #B0231C; --link: light-dark(#B0231C, #F2A29B); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font: 16px/1.55 BVP, sans-serif; background: var(--bg); color: var(--text); border-top: 3px solid var(--btn); overflow-x: hidden; }
+button, input { font: inherit; color: inherit; } button { cursor: pointer; border: 0; background: none; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.col { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+.doors { position: fixed; inset: 0; z-index: 9; pointer-events: none; display: flex; justify-content: space-between; visibility: hidden; }
+.doors i { width: 50.5%; background: var(--bg); position: relative; }
+.doors i::after { content: ""; position: absolute; inset: 0; background: var(--link); mask: url(%GATE%) repeat; }
+.doors.go { visibility: visible; animation: gone 0s 1.3s forwards; } .doors.go i { animation: fold 1s .25s cubic-bezier(.6,0,.3,1) forwards; }
+.doors i:first-child { transform-origin: left; } .doors i:last-child { transform-origin: right; }
+@keyframes fold { to { transform: scaleX(0); } } @keyframes gone { to { visibility: hidden; } }
+.gate { display: block; width: 100%; height: 44px; background: var(--link); opacity: .55; mask: url(%GATE%) repeat-x; }
+header { display: flex; align-items: center; gap: 8px; padding-top: 10px; }
+.home { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-right: auto; font-size: 22px; font-weight: 700; }
+.home svg { width: 36px; height: 36px; }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; position: relative; background: var(--soft); border-radius: 999px; padding: 4px; }
+.seg::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 2); border-radius: 999px; background: var(--btn); transform: translateX(calc(var(--at, 0) * 100%)); transition: transform .18s ease-out; }
+.seg > * { position: relative; transition: color .18s; min-height: 36px; min-width: 40px; padding: 0 12px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--muted); display: grid; place-items: center; text-decoration: none; }
+.seg > [aria-pressed=true], .seg > [aria-current=true] { color: #fff; }
+.short { display: none; }
+.hero { text-align: center; padding-top: 28px; padding-bottom: 28px; }
+h1 { font-size: clamp(30px, 6vw, 52px); line-height: 1.3; max-width: 13em; margin: 0 auto; text-wrap: balance; }
+.say { max-width: 33em; margin: 10px auto 20px; color: var(--muted); text-wrap: balance; }
+.ask { display: inline-flex; align-items: center; min-height: 48px; padding: 0 32px; border-radius: 24px; background: var(--btn); color: #fff; font-weight: 600; text-decoration: none; }
+.floor { padding: 8px 0 0; }
+.app { position: relative; isolation: isolate; }
+.app.walled { background: var(--wall); }
+.app.walled::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--pat); mask: var(--tile) repeat; }
+:root[data-tile=plain] .app.walled::before { display: none; }
+.room { display: grid; grid-template-columns: minmax(0, 360px) 372px; justify-content: center; align-items: start; gap: 32px; padding: 0 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 14px; }
+.try h2 { font-size: 20px; margin: 0 6px 6px; }
+.try button { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; padding: 6px; border-radius: 16px; min-height: 48px; line-height: 1.3; }
+.try button:hover, .try button[aria-pressed=true] { background: var(--wall); }
+.try svg { color: var(--link); } .try b { display: block; font-size: 15px; } .try small { color: var(--muted); font-size: 13px; }
+/* The phone: a dark body with its bezel, side buttons, a camera hole and the bar at the foot. */
+.device { position: relative; width: 100%; max-width: 372px; margin: 0 auto; padding: 11px; border-radius: 52px; background: #17191A; box-shadow: inset 0 0 0 2px #4A4F52, 0 24px 48px -24px rgb(0 0 0 / .55); }
+.device::before, .device::after { content: ""; position: absolute; width: 4px; border-radius: 2px; background: #3A3F42; }
+.device::before { left: -3px; top: 120px; height: 84px; } .device::after { right: -3px; top: 160px; height: 56px; }
+.screen { position: relative; height: 700px; border-radius: 42px; overflow: hidden; background: var(--surface); display: flex; flex-direction: column; font-size: 15px; line-height: 1.4; isolation: isolate; }
+.status { display: flex; justify-content: space-between; align-items: center; padding: 8px 24px 2px; font-size: 13px; font-weight: 600; background: var(--surface); }
+.status::before { content: ""; position: absolute; left: 50%; top: 9px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #17191A; }
+.status i { width: 22px; height: 11px; border: 1.5px solid currentColor; border-radius: 3px; background: linear-gradient(90deg, currentColor 70%, transparent 0); }
+.app { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.pill { height: 18px; background: var(--surface); display: grid; place-items: center; } .pill::after { content: ""; width: 110px; height: 4px; border-radius: 2px; background: var(--text); opacity: .6; }
+.bar { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-bottom: 1px solid var(--line); background: var(--surface); min-height: 52px; }
+.bar .t { flex: 1; min-width: 0; line-height: 1.25; } .bar .t b { display: block; } .bar .t small { color: var(--muted); font-size: 12px; }
+.ib { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; } .ib:hover { background: var(--soft); }
+.ib.go { background: var(--btn); color: #fff; }
+.face { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--wall); color: var(--link); font-weight: 700; font-size: 14px; }
+.scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; background: var(--surface); }
+.scroll > * { flex: none; }
+.scroll.wall { background: transparent; }
+.row1 { display: flex; gap: 8px; align-items: center; }
+.field { flex: 1; min-width: 0; min-height: 40px; border-radius: 24px; border: 1px solid var(--line); background: var(--bg); padding: 0 14px; }
+.board { background: var(--wall); border-radius: 16px; padding: 12px; font-weight: 600; text-align: left; }
+.pins { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pin { background: var(--wall); border-radius: 16px; padding: 12px; min-width: 0; text-align: left; } .pin:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.pin p, .item p { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item { display: flex; gap: 10px; align-items: center; min-width: 0; text-align: left; padding: 4px; border-radius: 12px; } .item > span:last-child { min-width: 0; } .item p { display: block; }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); background: var(--surface); padding: 4px 8px; gap: 6px; }
+.tabs button { display: flex; flex-direction: column; align-items: center; font-size: 12px; font-weight: 600; color: var(--muted); border-radius: 14px; padding: 4px; } .tabs button[aria-pressed=true] { background: var(--wall); color: var(--link); }
+.msg { align-self: flex-start; max-width: 80%; position: relative; padding: 7px 12px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); overflow-wrap: anywhere; text-align: left; user-select: none; cursor: pointer; }
+.msg > b { display: block; font-size: 12px; color: var(--link); }
+.msg.me { align-self: flex-end; background: var(--btn); border-color: var(--btn); color: #fff; } .msg.me > b { color: #fff; }
+.msg:last-child { border-bottom-left-radius: 4px; } .msg.me:last-child { border-bottom-left-radius: 16px; border-bottom-right-radius: 4px; }
+.msg.has { margin-bottom: 12px; } .react { position: absolute; bottom: -12px; right: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 0 5px; font-size: 13px; color: var(--text); }
+.msg.me .react { right: auto; left: 8px; }
+.msg.gone { background: transparent; border: 1px dashed var(--muted); color: var(--muted); }
+.msg.sticker { background: none; border: 0; padding: 0; } .msg.sticker img { width: 96px; height: 96px; display: block; }
+.quote { display: block; border-left: 3px solid currentColor; padding-left: 8px; font-size: 12px; opacity: .8; margin-bottom: 4px; }
+.voice { display: flex; align-items: center; gap: 8px; min-width: 160px; } .voice s { flex: 1; height: 4px; border-radius: 2px; background: linear-gradient(90deg, currentColor var(--p, 0%), rgb(128 128 128 / .4) 0); }
+.photo { width: 180px; height: 120px; border-radius: 10px; display: block; background: linear-gradient(160deg, #8FC1E8, #F2E6C4 55%, #6E9A5F 56%); }
+.note { align-self: center; font-size: 12px; color: var(--muted); background: var(--surface); border-radius: 999px; padding: 2px 12px; text-align: center; }
+.chips { display: flex; gap: 6px; padding: 6px 10px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.chip { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 600; }
+.foot { border-top: 1px solid var(--line); background: var(--surface); padding: 6px 8px; }
+.sheet { position: absolute; inset: 0; z-index: 3; background: rgb(20 26 22 / .45); display: flex; align-items: flex-end; }
+.sheet > div { width: 100%; max-height: 80%; overflow-y: auto; background: var(--surface); border-radius: 24px 24px 0 0; padding: 10px 12px 18px; display: flex; flex-direction: column; gap: 2px; }
+.sheet button.li, .li { display: flex; gap: 12px; align-items: center; min-height: 44px; padding: 0 8px; border-radius: 12px; text-align: left; width: 100%; } .li:hover { background: var(--soft); } .li.red { color: light-dark(#9A2C1E, #F4B8AF); }
+.li small { margin-left: auto; color: var(--muted); }
+.reacts { display: flex; justify-content: space-around; font-size: 26px; padding: 6px 0; }
+.stickers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; } .stickers img { width: 100%; }
+.dots { display: flex; gap: 6px; flex-wrap: wrap; padding: 4px 8px; } .dot { width: 36px; height: 36px; border-radius: 50%; background: var(--c); border: 3px solid var(--surface); outline: 2px solid transparent; } .dot[aria-pressed=true] { outline-color: var(--text); }
+.call { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 40px 20px 24px; background: linear-gradient(var(--wall), var(--surface) 55%); text-align: center; }
+.call.video { background: linear-gradient(160deg, #31506B, #2B3C3A); color: #fff; }
+.call .face { width: 112px; height: 112px; font-size: 32px; margin: 0 auto 12px; }
+.self { align-self: flex-end; width: 92px; height: 128px; border-radius: 16px; background: linear-gradient(160deg, #7C5A0E, #7B3B6A); display: grid; place-items: center; font-size: 12px; }
+.ctrls { display: flex; gap: 28px; } .ctrls button { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; }
+.ctrls span { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); color: var(--text); } .ctrls [aria-pressed=true] span { background: var(--btn); color: #fff; } .ctrls .end span { background: #B3261E; color: #fff; }
+.people { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .people div { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; }
+.people .talk { box-shadow: 0 0 0 3px var(--link); }
+.side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.side .decor { padding: 8px; }
+.row { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: thin; padding: 2px; }
+.sw { flex: none; width: 74px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; line-height: 1.25; padding: 4px 0; }
+.sw span { width: 40px; height: 40px; border-radius: 50%; background: var(--c); border: 3px solid var(--surface); outline: 2px solid transparent; }
+.sw.t span { border-radius: 8px; background: var(--wall); position: relative; overflow: hidden; border: 1px solid var(--line); }
+.sw.t span::after { content: ""; position: absolute; inset: 0; background: var(--link); opacity: .6; mask: var(--m) center / 40px; } .sw.t span[data-plain]::after { display: none; }
+.sw[aria-pressed=true] span { outline-color: var(--text); }
+h2 { font-size: 24px; line-height: 1.35; margin-bottom: 14px; }
+section.col { padding-top: 40px; }
+.who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.who div { background: light-dark(var(--wall), var(--surface)); border-radius: 24px; padding: 16px; }
+.who p { color: var(--muted); font-size: 15px; } h3 { font-size: 16px; }
+.talkcol { display: flex; flex-direction: column; gap: 6px; max-width: 632px; }
+.talkcol .msg { cursor: default; user-select: text; }
+.more { align-self: center; text-align: center; color: var(--link); font-weight: 600; margin-top: 10px; font-size: 15px; }
+.talkcol .ask { align-self: center; margin-top: 20px; }
+.qr { display: none; }
+footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 20px 16px 32px; text-align: center; color: var(--muted); font-size: 14px; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+footer a { color: var(--link); font-weight: 600; }
+a.li { color: inherit; text-decoration: none; }
+@media (min-width: 1280px) { .qr { display: block; position: fixed; right: 16px; bottom: 16px; width: 112px; padding: 8px; background: #fff; border-radius: 16px; color: #26231F; font-size: 11px; text-align: center; line-height: 1.3; } .qr svg { width: 100%; height: auto; display: block; } }
+@media (max-width: 820px) { .room { grid-template-columns: minmax(0, 420px); } .side { order: 2; } .try .list { display: flex; gap: 6px; overflow-x: auto; } .try button { width: auto; flex: none; } .try small { display: none; } .who { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .long { display: none; } .short { display: inline; } .home { font-size: 0; } .home svg { width: 40px; height: 40px; }
+  .device { padding: 8px; border-radius: 40px; } .screen { height: 620px; border-radius: 33px; } .room { gap: 14px; } }
+@media (prefers-reduced-motion: reduce) { .doors { display: none; } .seg::before { transition: none; } }
+</style>
+</head>
+<body>
+<div class="doors" aria-hidden="true"><i></i><i></i></div>
+<button class="gate" type="button" aria-label="[[Kéo cửa sắt||Pull the gate]]"></button>
+<header class="col">
+  <button class="home" type="button" aria-label="[[Gom, tải lại trang||Gom, reload the page]]"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="23" style="fill:var(--btn)"/><path fill="#fff" fill-rule="evenodd" d="M24 18h52a12 12 0 0 1 12 12v32a12 12 0 0 1-12 12H46L30 86V74h-6a12 12 0 0 1-12-12V30a12 12 0 0 1 12-12zM24 47a9 9 0 1 0 18 0a9 9 0 1 0-18 0zM46.5 48a7.500 7.5 0 1 0 15 0a7.500 7.5 0 1 0-15 0zM65 49a6 6 0 1 0 12 0a6 6 0 1 0-12 0z"/></svg>Gom</button>
+  <nav class="seg" id="lang" style="--at:[[0||1]]" aria-label="[[Ngôn ngữ||Language]]">
+    <a href="[[index.html||../index.html]]" hreflang="vi" lang="vi" aria-current="[[true||false]]"><span class="long">Tiếng Việt</span><span class="short">VI</span></a>
+    <a href="[[en/index.html||index.html]]" hreflang="en" lang="en" aria-current="[[false||true]]"><span class="long">English</span><span class="short">EN</span></a>
+  </nav>
+  <div class="seg" id="theme" role="group" aria-label="[[Sáng hoặc tối||Light or dark]]">
+    <button type="button" data-v="light" aria-label="[[Sáng||Light]]"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.500 1.5M17.500 17.5 19 19M19 5l-1.500 1.5M6.500 17.5 5 19"/></svg></button><button type="button" data-v="dark" aria-label="[[Tối||Dark]]"><svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.5Z"/></svg></button>
+  </div>
+</header>
+<main>
+<div class="hero col">
+  <h1>[[Một chỗ nhỏ để cùng nhau trò chuyện||A small place where people chat]]</h1>
+  <p class="say">[[Gom được viết và host trên server của cùng một người. Gia đình, bạn bè, và những hội nhỏ chung đam mê đều có chỗ ở đây.||Gom is written and hosted by the same person. Family, friends and small groups who share a niche all have a spot here.]]</p>
+  <a class="ask" href="%JOIN%">[[Xin tham gia||Ask to join]]</a>
+</div>
+<div class="floor">
+  <div class="room">
+    <div class="side"><div class="card try"><h2>[[Bấm thử xem||Try it]]</h2><div class="list" data-dyn></div></div>
+    <div class="card decor">
+      <div class="row" id="pairs" role="group" aria-label="[[Màu||Colour]]" data-dyn></div>
+      <div class="row" id="tiles" role="group" aria-label="[[Hình nền||Background]]" data-dyn></div>
+    </div></div>
+    <div class="device"><div class="screen"><div class="status"><span>9:41</span><i></i></div><div class="app" aria-live="polite" data-dyn></div><div class="pill"></div></div></div>
+  </div>
+</div>
+<section class="col">
+  <h2>[[Mỗi hội một góc riêng||Every circle gets its own corner]]</h2>
+  <div class="who">
+    <div data-pair="ngoc"><h3>[[Cả nhà||The family]]</h3><p>[[Hẹn cơm cuối tuần, khoe ảnh mấy nhóc, gọi video cho ông bà.||Plan Sunday dinner, share pictures of the kids, call the grandparents.]]</p></div>
+    <div data-pair="troi"><h3>[[Bạn thân||Close friends]]</h3><p>[[Tin nhắn thoại, nhãn dán tự chế, tám khuya trong phòng nói chuyện.||Voice messages, your own stickers, late talk in an audio room.]]</p></div>
+    <div data-pair="la"><h3>[[Hội cùng đam mê||A shared passion]]</h3><p>[[Leo núi, cây cảnh, máy ảnh cũ… Tới 50 người, mỗi chuyện một chủ đề.||Hiking, plants, old cameras… up to 50 people, a thread for each subject.]]</p></div>
+  </div>
+</section>
+<section class="col talkcol">
+  <h2>[[Sao lại có Gom?||Why does Gom exist?]]</h2>
+  <div class="msg me">[[Zalo cứ để lâu một hồi là mất file của mình nên mình thấy hơi bất tiện.||I find it frustrating that Zalo keeps losing files after a while.]]</div>
+  <div class="msg me">[[Mà mình hay tự làm, tự host trên server của mình nên là có Gom.||And I like building and hosting things myself, so Gom is here.]]</div>
+</section>
+<section class="col talkcol">
+  <h2>[[Hỏi nhanh đáp gọn||Quick questions]]</h2>
+  <div class="msg">[[Có quảng cáo hay bán thông tin không?||Any ads? Is my data sold?]]</div>
+  <div class="msg me">[[Không. Không quảng cáo, không theo dõi, không bán cho ai.||No. No ads, no tracking, nothing sold.]]</div>
+  <div class="msg">[[Tin nhắn có riêng tư không?||Are my messages private?]]</div>
+  <div class="msg me">[[Tin riêng và tin nhóm được mã hóa đầu cuối, nhưng phần này chưa có ai bên ngoài kiểm tra. Người chạy server vẫn thấy ai nhắn trong cuộc nào, lúc nào.||Private and group messages are end-to-end encrypted, though nobody outside has reviewed it. Whoever runs the server still sees who wrote where, and when.]]</div>
+  <div class="msg">[[Xài trên máy nào?||What does it run on?]]</div>
+  <div class="msg me">[[Trình duyệt, Linux và Android (đang thử nghiệm).||A browser, Linux and Android (in testing).]]</div>
+  <a class="more" href="%PRIVACY%">[[Cuộc gọi, sao lưu, dịch vụ bên ngoài: xem chính sách quyền riêng tư||Calls, backups, outside services: read the privacy policy]]</a>
+  <a class="ask" href="%JOIN%">[[Xin tham gia||Ask to join]]</a>
+</section>
+</main>
+<div class="qr">%QR%[[Mở trên điện thoại||Open on your phone]]</div>
+<footer>
+  <a id="latest" href="https://github.com/%REPO%/releases/latest" data-dyn>[[Bản mới nhất||Latest release]]</a>
+  <span>[[Xem mã nguồn của Gom trên <a href="https://github.com/%REPO%">GitHub</a>, của quaint666.||See Gom's source code on <a href="https://github.com/%REPO%">GitHub</a>, by quaint666.]]</span>
+  <span>[[Nhãn dán: Noto Emoji của Google, giấy phép Apache 2.0.||Stickers: Google's Noto Emoji, Apache 2.0 licence.]]</span>
+</footer>
+<script>
+const $ = (s) => document.querySelector(s), root = document.documentElement, app = $(`.app`), screen = $(`.screen`);
+let lang = `%LANG%`;
+// A pair of words is kept as written and picked when it is shown.
+const tr = (t) => t.replace(/\x5B\x5B((?:(?!\x5B\x5B)[\s\S])*?)\|\|([\s\S]*?)\]\]/g, (m, vi, en) => (lang === `vi` ? vi : en));
+const source = %SOURCE%;
+const patterns = %PATTERNS%, stickers = %STICKERS%;
+const colours = { ngoc: `#2F6F66`, la: `#3D6B35`, troi: `#2C5F88`, man: `#7B3B6A`, nghe: `#7C5A0E`, son: `#B0231C` };
+const names = { ngoc: `[[Ngọc||Jade]]`, la: `[[Lá||Leaf]]`, troi: `[[Trời||Sky]]`, man: `[[Mận||Plum]]`, nghe: `[[Nghệ||Turmeric]]`, son: `[[Son||Vermilion]]`, plain: `[[Trơn||Plain]]`, men: `[[Gạch men hoa||Patterned tile]]`, tiles: `[[Gạch bông||Encaustic tile]]`, terrazzo: `[[Đá mài||Terrazzo]]`, chanh: `[[Hoa chanh||Lime blossom]]`, nonla: `[[Nón lá||Conical hat]]`, banhchung: `[[Bánh chưng||Sticky rice cake]]`, drum: `[[Bánh trung thu||Mooncake]]`, lotus: `[[Hoa sen||Lotus]]`, blossom: `[[Hoa mai||Apricot blossom]]`, dao: `[[Hoa đào||Peach blossom]]`, rice: `[[Bát cơm||Rice bowl]]` };
+const icons = {
+  back: `M15 5l-7 7 7 7`, call: `M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z`, video: `M3 7h12v10H3zM15 10l6-3v10l-6-3z`,
+  info: `M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5v.5`, plus: `M12 5v14M5 12h14`, smile: `M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8.5 14a4.5 4.5 0 0 0 7 0M9 9.5v.5M15 9.5v.5`,
+  mic: `M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3`, send: `M4 4l16 8-16 8 3-8zM7 12h13`, play: `M8 5l11 7-11 7z`, chat: `M4 5h16v11H10l-4 4v-4H4z`,
+  people: `M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M17 11a3 3 0 1 0 0-6M17 14c2.5 0 4 2 4 5`, gear: `M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M4 4l2 2M18 18l2 2M2 12h3M19 12h3M4 20l2-2M18 6l2-2`,
+  heart: `M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z`, clock: `M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2`, end: `M3 15c5-5 13-5 18 0l-2.5 2.5-3.5-2v-2.5a12 12 0 0 0-6 0V15.500l-3.5 2z`, speaker: `M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6`, screen: `M3 5h18v12H3zM8 21h8`,
+};
+const ic = (n) => `<svg class="i" viewBox="0 0 24 24"><path d="${icons[n]}"/></svg>`;
+const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': `&amp;`, '<': `&lt;`, '>': `&gt;`, '"': `&quot;` }[c]));
+
+/* ---------- The demo: a likeness of Gom that keeps everything in this page and sends nothing. ---------- */
+const chats = {
+  family: { name: `[[Cả nhà||Family]]`, face: `[[CN||FA]]`, group: true, pair: `ngoc`, members: 4, msgs: [
+    { who: `[[Mẹ||Mum]]`, text: `[[Tết này nhà mình gói bánh chưng không?||Are we wrapping rice cakes this Tết?]]` },
+    { me: true, text: `[[Có chứ! Con mang lá dong về||Of course! I'll bring the leaves]]` },
+    { who: `[[Bố||Dad]]`, voice: 7 },
+    { who: `[[Mẹ||Mum]]`, photo: true },
+    { who: `[[Mẹ||Mum]]`, text: `[[Bấm vào tin này thử coi||Press on this message to see]]` } ] },
+  hike: { name: `[[Hội leo núi||Hiking club]]`, face: `[[LN||HC]]`, group: true, pair: `la`, members: 18, msgs: [
+    { who: `Khoa`, text: `[[Chủ nhật này đi Bà Đen không?||Ba Den mountain on Sunday?]]` }, { me: true, text: `[[Đi! Mấy giờ tập trung?||I'm in. What time do we meet?]]` }, { who: `Vy`, text: `[[5 giờ sáng, ai trễ bao cà phê||5 a.m. Whoever is late buys coffee]]` } ] },
+  dad: { name: `[[Bố||Dad]]`, face: `[[B||D]]`, pair: `troi`, msgs: [ { who: ``, text: `[[Đến nơi chưa con?||Are you there yet?]]` } ] },
+  lan: { name: `Lan Phương`, face: `LP`, pair: `man`, msgs: [ { who: ``, text: `[[Mai mình qua lấy sách nhé||I'll pick up the book tomorrow]]` } ] },
+};
+const threads = [ `[[Lịch đi tháng này||This month's trips]]`, `[[Giày nào bám đá tốt||Shoes that grip on rock]]` ];
+let view = `chats`, open = `family`, sheet = null, replyTo = null, recording = false, call = null, threadAt = 0, muted = false, timer = 0, query = ``;
+const threadMsgs = [ [ { who: `Vy`, text: `[[Tuần 2 đi Núi Chứa Chan nha||Week two is Chua Chan mountain]]` } ], [ { who: `Khoa`, text: `[[Đế Vibram là chắc nhất||Vibram soles hold best]]` } ] ];
+const chat = () => chats[open];
+const preview = (c) => { const m = c.msgs.at(-1); if (!m) return ``; const what = m.gone ? `[[Tin đã thu hồi||Message taken back]]` : m.voice ? `[[Tin nhắn thoại||Voice message]]` : m.photo ? `[[Đã gửi một hình ảnh||Sent a picture]]` : m.sticker ? `[[Đã gửi một nhãn dán||Sent a sticker]]` : m.call ? m.call : m.text ?? ``; return (m.me ? `[[Bạn: ||You: ]]` : ``) + what; };
+function bubble(m, i, list) {
+  if (m.note) return `<div class="note">${m.note}</div>`;
+  const cls = [`msg`, m.me && `me`, m.heart && `has`, m.gone && `gone`, m.sticker && `sticker`].filter(Boolean).join(` `);
+  const body = m.gone ? `[[Tin đã thu hồi||Message taken back]]`
+    : m.sticker ? `<img src="${stickers[m.sticker]}" alt="[[Nhãn dán||Sticker]]">`
+    : m.voice ? `<span class="voice"><button type="button" data-do="play" data-i="${i}" aria-label="[[Nghe||Play]]">${ic(`play`)}</button><s></s>0:0${m.voice}</span>`
+    : m.photo ? `<span class="photo" role="img" aria-label="[[Ảnh ví dụ||Sample picture]]"></span>`
+    : m.call ? `${ic(`call`)} ${m.call}` : esc(m.text);
+  return `<div class="${cls}" data-do="msg" data-i="${i}" tabindex="0">${m.who && chat().group ? `<b>${m.who}</b>` : ``}${m.quote ? `<span class="quote">${esc(m.quote)}</span>` : ``}${body}${m.heart ? `<span class="react">${m.heart}</span>` : ``}</div>`;
+}
+const tabs = () => `<div class="tabs">${[[`chats`, `chat`, `[[Trò chuyện||Chats]]`], [`contacts`, `people`, `[[Danh bạ||Contacts]]`], [`settings`, `gear`, `[[Cài đặt||Settings]]`]].map(([v, i, w]) => `<button type="button" data-do="go" data-v="${v}" aria-pressed="${view === v}">${ic(i)}${w}</button>`).join(``)}</div>`;
+const item = (id) => `<button type="button" class="item" data-do="chat" data-v="${id}"><span class="face">${chats[id].face}</span><span><b>${chats[id].name}</b><p>${esc(preview(chats[id]))}</p></span></button>`;
+const views = {
+  chats: () => {
+    const found = Object.keys(chats).filter((id) => tr(chats[id].name).toLowerCase().includes(query.toLowerCase()));
+    return `<div class="bar"><span class="t"><b>Gom</b></span></div><div class="scroll"><div class="row1"><input class="field" data-in="find" value="${esc(query)}" placeholder="[[Tìm kiếm||Search]]" aria-label="[[Tìm kiếm||Search]]"><button type="button" class="ib" data-do="sheet" data-v="plus" aria-label="[[Thêm||Add]]">${ic(`plus`)}</button></div>`
+      + (query ? found.map(item).join(``) : `<button type="button" class="board" data-do="go" data-v="board">[[Bảng tin||Notice board]]</button><div class="pins">${[`family`, `dad`, `hike`].map((id) => `<button type="button" class="pin" data-do="chat" data-v="${id}" data-pair="${chats[id].pair}"><b>${chats[id].name}</b><p>${esc(preview(chats[id]))}</p></button>`).join(``)}</div>${Object.keys(chats).filter((id) => ![`family`, `dad`, `hike`].includes(id)).map(item).join(``)}`)
+      + `</div>${tabs()}`;
+  },
+  board: () => `<div class="bar"><button type="button" class="ib" data-do="go" data-v="chats" aria-label="[[Quay lại||Back]]">${ic(`back`)}</button><span class="t"><b>[[Bảng tin||Notice board]]</b><small>[[Chỉ chủ Gom đăng||Only the owner posts]]</small></span></div><div class="scroll wall"><div class="msg">[[Cuối tuần này Gom cập nhật lúc nửa đêm nha.||Gom updates this weekend, around midnight.]]</div></div>`,
+  chat: () => `<div class="bar"><button type="button" class="ib" data-do="go" data-v="chats" aria-label="[[Quay lại||Back]]">${ic(`back`)}</button><span class="face">${chat().face}</span><span class="t"><b>${chat().name}</b><small>${chat().group ? `${chat().members} [[người||people]]` : `[[Bạn bè||Friend]]`}</small></span>${chat().timer ? `<span class="ib">${ic(`clock`)}</span>` : ``}<button type="button" class="ib" data-do="call" data-v="voice" aria-label="[[Gọi thoại||Voice call]]">${ic(`call`)}</button><button type="button" class="ib" data-do="call" data-v="video" aria-label="[[Gọi video||Video call]]">${ic(`video`)}</button><button type="button" class="ib" data-do="sheet" data-v="info" aria-label="[[Thông tin||Info]]">${ic(`info`)}</button></div>`
+    + (chat().group ? `<div class="chips"><button type="button" class="chip" data-do="go" data-v="threads">[[Chủ đề||Threads]]</button><button type="button" class="chip" data-do="go" data-v="room">[[Phòng nói chuyện||Audio room]]</button></div>` : ``)
+    + `<div class="scroll wall">${chat().msgs.map(bubble).join(``)}</div><div class="foot">${replyTo === null ? `` : `<div class="row1"><span class="quote" style="flex:1">${esc(replyTo)}</span><button type="button" class="ib" data-do="unreply" aria-label="[[Bỏ trả lời||Cancel reply]]">×</button></div>`}
+      ${recording ? `<div class="row1"><span style="flex:1">● [[Đang ghi âm…||Recording…]]</span><button type="button" class="ib go" data-do="stoprec" aria-label="[[Gửi||Send]]">${ic(`send`)}</button></div>`
+      : `<form class="row1"><button type="button" class="ib" data-do="sheet" data-v="attach" aria-label="[[Đính kèm||Attach]]">${ic(`plus`)}</button><input class="field" data-in="text" placeholder="[[Nhập tin nhắn||Write a message]]" aria-label="[[Nhập tin nhắn||Write a message]]" maxlength="200" autocomplete="off"><button type="button" class="ib" data-do="sheet" data-v="stickers" aria-label="[[Nhãn dán||Stickers]]">${ic(`smile`)}</button><button type="button" class="ib go" data-do="rec" aria-label="[[Ghi âm||Record]]">${ic(`mic`)}</button></form>`}</div>`,
+  threads: () => `<div class="bar"><button type="button" class="ib" data-do="go" data-v="chat" aria-label="[[Quay lại||Back]]">${ic(`back`)}</button><span class="t"><b>[[Chủ đề||Threads]]</b><small>${chat().name}</small></span></div><div class="scroll">${threads.map((t, i) => `<button type="button" class="li" data-do="thread" data-v="${i}">${ic(`chat`)}${t}<small>${threadMsgs[i].length}</small></button>`).join(``)}</div>`,
+  thread: () => `<div class="bar"><button type="button" class="ib" data-do="go" data-v="threads" aria-label="[[Quay lại||Back]]">${ic(`back`)}</button><span class="t"><b>${threads[threadAt]}</b></span></div><div class="scroll wall">${threadMsgs[threadAt].map((m) => `<div class="msg ${m.me ? `me` : ``}">${m.who ? `<b>${m.who}</b>` : ``}${esc(m.text)}</div>`).join(``)}</div><div class="foot"><form class="row1"><input class="field" data-in="text" placeholder="[[Trả lời trong chủ đề||Reply in the thread]]" aria-label="[[Trả lời trong chủ đề||Reply in the thread]]" maxlength="200" autocomplete="off"><button class="ib go" aria-label="[[Gửi||Send]]">${ic(`send`)}</button></form></div>`,
+  room: () => `<div class="bar"><button type="button" class="ib" data-do="go" data-v="chat" aria-label="[[Quay lại||Back]]">${ic(`back`)}</button><span class="t"><b>[[Phòng tám đêm khuya||Late-night room]]</b><small>[[Tối đa 6 người||Up to 6 people]]</small></span></div><div class="call"><div class="people">${[`Khoa`, `Vy`, `Minh`, `[[Bạn||You]]`].map((n, i) => `<div><span class="face ${i === 1 ? `talk` : ``}" style="width:80px;height:80px;margin:0;font-size:20px">${n[0]}</span>${n}${i === 3 && muted ? ` ([[tắt mic||muted]])` : ``}</div>`).join(``)}</div><div class="ctrls"><button type="button" data-do="mute" aria-pressed="${muted}"><span>${ic(`mic`)}</span>[[Tắt mic||Mute]]</button><button type="button" data-do="share"><span>${ic(`screen`)}</span>[[Chia sẻ||Share]]</button><button type="button" class="end" data-do="go" data-v="chat"><span>${ic(`end`)}</span>[[Rời phòng||Leave]]</button></div></div>`,
+  call: () => `<div class="call ${call.kind === `video` ? `video` : ``}"><div><span class="face">${chat().face}</span><h3>${chat().name}</h3><p>${call.on ? `<span data-clock>0:00</span>` : `[[Đang đổ chuông…||Ringing…]]`}</p></div>${call.kind === `video` ? `<div class="self">[[Bạn||You]]</div>` : ``}<div class="ctrls"><button type="button" data-do="mute" aria-pressed="${muted}"><span>${ic(`mic`)}</span>[[Tắt mic||Mute]]</button><button type="button" class="end" data-do="hangup"><span>${ic(`end`)}</span>[[Kết thúc||End]]</button><button type="button" data-do="share"><span>${ic(call.kind === `video` ? `screen` : `speaker`)}</span>${call.kind === `video` ? `[[Chia sẻ||Share]]` : `[[Loa ngoài||Speaker]]`}</button></div></div>`,
+  contacts: () => `<div class="bar"><span class="t"><b>[[Danh bạ||Contacts]]</b></span></div><div class="scroll">${[`lan`, `dad`].map(item).join(``)}<b style="margin-top:8px">[[Nhóm||Groups]]</b>${Object.keys(chats).filter((id) => chats[id].group).map(item).join(``)}</div>${tabs()}`,
+  settings: () => `<div class="bar"><span class="t"><b>[[Cài đặt||Settings]]</b></span></div><div class="scroll"><b>[[Màu||Colour]]</b><div class="dots">${Object.keys(colours).map((c) => `<button type="button" class="dot" style="--c:${colours[c]}" data-do="pair" data-v="${c}" aria-label="${names[c]}" aria-pressed="${root.dataset.pair === c}"></button>`).join(``)}</div><button type="button" class="li" data-do="theme">[[Sáng hoặc tối||Light or dark]]<small>${root.dataset.theme === `dark` ? `[[Tối||Dark]]` : `[[Sáng||Light]]`}</small></button><button type="button" class="li" data-do="lang">[[Ngôn ngữ||Language]]<small>[[Tiếng Việt||English]]</small></button><div class="li">[[Xác minh hai bước||Two-step sign-in]]<small>[[Đã bật||On]]</small></div><div class="li">[[Thiết bị đang đăng nhập||Signed-in devices]]<small>2</small></div><div class="li">[[Mã hóa đầu cuối||End-to-end encryption]]<small>[[Đã bật||On]]</small></div></div>${tabs()}`,
+};
+const sheets = {
+  plus: () => `<button type="button" class="li" data-do="friend">${ic(`people`)}[[Thêm bạn||Add a friend]]</button><button type="button" class="li" data-do="group">${ic(`chat`)}[[Tạo nhóm||New group]]</button>`,
+  attach: () => `<button type="button" class="li" data-do="photo">${ic(`screen`)}[[Gửi ảnh||Send a picture]]</button><button type="button" class="li" data-do="file">${ic(`chat`)}[[Gửi tệp||Send a file]]</button>`,
+  stickers: () => `<div class="stickers">${Object.keys(stickers).map((k) => `<button type="button" data-do="sticker" data-v="${k}" aria-label="[[Nhãn dán||Sticker]]"><img src="${stickers[k]}" alt=""></button>`).join(``)}</div>`,
+  msg: () => `<div class="reacts">${[`❤️`, `👍`, `😂`, `😮`, `😢`].map((r) => `<button type="button" data-do="react" data-v="${r}">${r}</button>`).join(``)}</div><button type="button" class="li" data-do="reply">[[Trả lời||Reply]]</button><button type="button" class="li" data-do="copy">[[Sao chép||Copy]]</button><button type="button" class="li" data-do="pinmsg">[[Ghim||Pin]]</button>${chat().msgs[sheet.i].me ? `<button type="button" class="li red" data-do="recall">[[Thu hồi||Take back]]</button>` : ``}`,
+  info: () => `<button type="button" class="li" data-do="timer">${ic(`clock`)}[[Tin nhắn tự hủy||Disappearing messages]]<small>${chat().timer ? `[[1 ngày||1 day]]` : `[[Tắt||Off]]`}</small></button><button type="button" class="li" data-do="quiet">[[Tắt thông báo||Mute notifications]]<small>${chat().quiet ? `[[Đã tắt||Muted]]` : `[[Đang bật||On]]`}</small></button><b>[[Màu của cuộc trò chuyện||This chat's colour]]</b><div class="dots">${Object.keys(colours).map((c) => `<button type="button" class="dot" style="--c:${colours[c]}" data-do="chatpair" data-v="${c}" aria-label="${names[c]}" aria-pressed="${chat().pair === c}"></button>`).join(``)}</div>`,
+};
+function draw(keepScroll) {
+  const old = app.querySelector(`.scroll`), at = old?.scrollTop ?? 0;
+  const inChat = [`chat`, `threads`, `thread`, `room`, `call`].includes(view);
+  if (inChat) screen.dataset.pair = chat().pair; else delete screen.dataset.pair;
+  app.innerHTML = tr(views[view]());
+  app.classList.toggle(`walled`, [`chat`, `thread`, `board`].includes(view));
+  screen.querySelector(`.sheet`)?.remove();
+  if (sheet) screen.insertAdjacentHTML(`beforeend`, `<div class="sheet" data-do="close"><div>${tr(sheets[sheet.name]())}</div></div>`);
+  const s = app.querySelector(`.scroll`); if (s) s.scrollTop = keepScroll ? at : view === `chat` || view === `thread` ? s.scrollHeight : 0;
+}
+let waiting = 0, ticking = 0;
+function add(m, into = chat().msgs) {
+  into.push(chat().timer ? m : m); draw();
+  if (!m.me || into !== chat().msgs) return;
+  clearTimeout(waiting); const to = chat();
+  waiting = setTimeout(() => { to.msgs.push({ who: to.group ? `Gom` : ``, text: `[[Đây là bản xem thử, không gửi đi đâu cả. Muốn tám thật thì xin tham gia nha!||This is a preview, nothing was sent. Ask to join to chat for real!]]` }); if (view === `chat` && chat() === to) draw(); }, 1200);
+}
+function tune() {
+  const a = new (window.AudioContext || window.webkitAudioContext)();
+  [523, 659, 784, 659].forEach((f, i) => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = f; g.gain.value = .08; o.connect(g).connect(a.destination); o.start(a.currentTime + i * .22); o.stop(a.currentTime + i * .22 + .18); });
+  setTimeout(() => a.close(), 1200);
+}
+const stopCall = () => { clearTimeout(waiting); clearInterval(ticking); };
+function ring(kind) {
+  stopCall(); call = { kind, on: false }; view = `call`; sheet = null; draw();
+  waiting = setTimeout(() => { if (view !== `call`) return; call.on = true; call.at = Date.now(); draw(); ticking = setInterval(() => { const c = app.querySelector(`[data-clock]`); if (!c) return clearInterval(ticking); const s = Math.floor((Date.now() - call.at) / 1000); c.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, `0`)}`; }, 500); }, 1500);
+}
+let tapped = { i: -1, at: 0 }, single = 0;
+const act = {
+  go: (v) => { stopCall(); view = v; sheet = null; replyTo = null; recording = false; draw(); },
+  chat: (v) => { open = v; act.go(`chat`); },
+  thread: (v) => { threadAt = Number(v); act.go(`thread`); },
+  sheet: (v) => { sheet = { name: v }; draw(true); },
+  close: () => { sheet = null; draw(true); },
+  msg: (v, el) => { const i = Number(el.dataset.i), m = chat().msgs[i]; if (m.gone) return;
+    clearTimeout(single);
+    if (tapped.i === i && Date.now() - tapped.at < 350) { m.heart = `❤️`; tapped.i = -1; draw(true); return; }
+    tapped = { i, at: Date.now() }; single = setTimeout(() => { sheet = { name: `msg`, i }; draw(true); }, 360); },
+  react: (v) => { chat().msgs[sheet.i].heart = v; act.close(); },
+  reply: () => { const m = chat().msgs[sheet.i]; replyTo = m.text ?? preview({ msgs: [m] }); act.close(); },
+  unreply: () => { replyTo = null; draw(true); },
+  copy: () => { act.close(); },
+  pinmsg: () => { const m = chat().msgs[sheet.i]; sheet = null; add({ note: `[[Bạn đã ghim một tin nhắn||You pinned a message]]: ${esc(tr(m.text ?? preview({ msgs: [m] })).slice(0, 30))}` }); },
+  recall: () => { chat().msgs[sheet.i] = { me: true, gone: true }; act.close(); },
+  play: (v, el) => { tune(); const s = el.parentElement.querySelector(`s`); let p = 0; const t = setInterval(() => { p += 10; s.style.setProperty(`--p`, p + `%`); if (p >= 100) clearInterval(t); }, 100); },
+  rec: () => { const input = app.querySelector(`[data-in=text]`); if (input.value.trim()) return send(); recording = true; draw(true); },
+  stoprec: () => { recording = false; add({ me: true, voice: 4 }); },
+  sticker: (v) => { sheet = null; add({ me: true, sticker: v }); },
+  photo: () => { sheet = null; add({ me: true, photo: true }); },
+  file: () => { sheet = null; add({ me: true, text: `[[📄 lich-tet.pdf (240 KB)||📄 tet-plan.pdf (240 KB)]]` }); },
+  timer: () => { chat().timer = !chat().timer; sheet = null; add({ note: chat().timer ? `[[Bạn đã bật tin tự hủy sau 1 ngày||You set messages to disappear after 1 day]]` : `[[Bạn đã tắt tin tự hủy||You turned disappearing messages off]]` }); },
+  quiet: () => { chat().quiet = !chat().quiet; draw(true); },
+  chatpair: (v) => { chat().pair = v; draw(true); },
+  call: (v) => ring(v),
+  hangup: () => { const was = call; stopCall(); view = `chat`; add({ note: was.on ? `[[Cuộc gọi đã kết thúc||Call ended]]` : `[[Cuộc gọi không trả lời||Call not answered]]` }); },
+  mute: () => { muted = !muted; const clock = app.querySelector(`[data-clock]`)?.textContent; draw(); if (clock) app.querySelector(`[data-clock]`).textContent = clock; },
+  share: (v, el) => { el.setAttribute(`aria-pressed`, String(el.getAttribute(`aria-pressed`) !== `true`)); },
+  friend: () => { chats.ha ??= { name: `Thu Hà`, face: `TH`, pair: `nghe`, msgs: [{ note: `[[Thu Hà đã nhận lời mời kết bạn||Thu Hà accepted your friend request]]` }] }; open = `ha`; act.go(`chat`); },
+  group: () => { chats.new ??= { name: `[[Hội mê cây||Plant people]]`, face: `[[MC||PP]]`, group: true, pair: `nghe`, members: 3, msgs: [{ note: `[[Bạn đã tạo nhóm||You made the group]]` }] }; open = `new`; act.go(`chat`); },
+  pair: (v) => set(`pair`, v),
+  lang: () => speak(lang === `vi` ? `en` : `vi`),
+  theme: () => set(`theme`, root.dataset.theme === `dark` ? `light` : `dark`),
+};
+function send() {
+  const input = app.querySelector(`[data-in=text]`), text = input?.value.trim(); if (!text) return;
+  if (view === `thread`) return add({ me: true, text }, threadMsgs[threadAt]);
+  const quote = replyTo; replyTo = null; add({ me: true, text, quote: quote ?? undefined });
+}
+screen.addEventListener(`click`, (e) => {
+  const el = e.target.closest(`[data-do]`); if (!el || (el.dataset.do === `close` && e.target !== el)) return;
+  e.preventDefault(); act[el.dataset.do](el.dataset.v, el);
+});
+screen.addEventListener(`keydown`, (e) => { if (e.key === `Enter` && e.target.matches(`.msg`)) { sheet = { name: `msg`, i: Number(e.target.dataset.i) }; draw(true); } if (e.key === `Escape` && sheet) act.close(); });
+screen.addEventListener(`submit`, (e) => { e.preventDefault(); send(); });
+screen.addEventListener(`input`, (e) => {
+  if (e.target.dataset.in === `find`) { query = e.target.value; draw(); const f = app.querySelector(`[data-in=find]`); f.focus(); f.setSelectionRange(query.length, query.length); }
+  const mic = e.target.dataset.in === `text` && view === `chat` && app.querySelector(`[data-do=rec]`); if (mic) mic.innerHTML = ic(e.target.value.trim() ? `send` : `mic`);
+});
+
+/* ---------- "Try it": each row takes the phone to the thing it names. ---------- */
+const tries = [
+  [`chat`, `[[Nhắn tin||Message]]`, `[[Trả lời, thu hồi, ghim||Reply, take back, pin]]`, () => act.chat(`family`)],
+  [`heart`, `[[Thả tim||Heart it]]`, `[[Bấm đúp vào một tin||Double-tap a message]]`, () => { act.chat(`family`); chats.family.msgs.at(-1).heart = `❤️`; draw(); }],
+  [`mic`, `[[Tin thoại||Voice message]]`, `[[Bấm để nghe||Press to play]]`, () => act.chat(`family`)],
+  [`smile`, `[[Nhãn dán||Stickers]]`, `[[Và ảnh, tệp||And pictures, files]]`, () => { act.chat(`family`); act.sheet(`stickers`); }],
+  [`video`, `[[Gọi video||Video call]]`, `[[Có chia sẻ màn hình||With screen sharing]]`, () => { open = `dad`; ring(`video`); }],
+  [`speaker`, `[[Phòng nói chuyện||Audio room]]`, `[[Vào là nói, tối đa 6 người||Walk in and talk, up to 6]]`, () => { open = `hike`; act.go(`room`); }],
+  [`people`, `[[Chủ đề trong nhóm||Threads in groups]]`, `[[Mỗi chuyện một chỗ||One per subject]]`, () => { open = `hike`; act.go(`threads`); }],
+  [`clock`, `[[Tin tự hủy||Disappearing]]`, `[[Bật trong thông tin||Set it in Info]]`, () => { act.chat(`lan`); act.sheet(`info`); }],
+  [`gear`, `[[Tài khoản||Your account]]`, `[[Hai bước, thiết bị||Two-step, devices]]`, () => act.go(`settings`)],
+];
+const spoken = [];
+tries.forEach(([icon, title, line, run]) => {
+  const b = document.createElement(`button`); b.type = `button`; const words = () => { b.innerHTML = tr(`${ic(icon)}<span><b>${title}</b><small>${line}</small></span>`); }; words(); spoken.push(words);
+  b.onclick = () => { run(); for (const o of b.parentElement.children) o.setAttribute(`aria-pressed`, String(o === b)); const box = $(`.device`).getBoundingClientRect(); if (box.bottom > innerHeight + 100 || box.top < -100) $(`.device`).scrollIntoView({ behavior: `smooth`, block: `center` }); };
+  $(`.try .list`).append(b);
+});
+
+/* ---------- Colour, background, light: the visitor's choices stay on their device, so a reload keeps them. ---------- */
+const saved = (k) => { try { return localStorage.getItem(`gom-page-` + k); } catch { return null; } };
+const keep = (k, v) => { try { localStorage.setItem(`gom-page-` + k, v); } catch { /* private window */ } };
+// Vermilion around Tết: from the middle of the last lunar month to the middle of the first.
+function tet() {
+  const p = new Intl.DateTimeFormat(`en-u-ca-chinese`, { month: `numeric`, day: `numeric` }).formatToParts(new Date());
+  const month = parseInt(p.find((x) => x.type === `month`).value, 10), day = parseInt(p.find((x) => x.type === `day`).value, 10);
+  return (month === 12 && day >= 15) || (month === 1 && day <= 15);
+}
+const state = { theme: saved(`theme`) ?? (matchMedia(`(prefers-color-scheme: dark)`).matches ? `dark` : `light`), pair: saved(`pair`) ?? (tet() ? `son` : `ngoc`), tile: saved(`tile`) ?? `tiles` };
+function paint() {
+  root.dataset.theme = state.theme; root.dataset.pair = state.pair;
+  root.dataset.tile = state.tile; root.style.setProperty(`--tile`, patterns[state.tile] ? `url(${patterns[state.tile]})` : `none`);
+  $(`#theme`).style.setProperty(`--at`, state.theme === `dark` ? 1 : 0);
+  for (const b of $(`#theme`).children) b.setAttribute(`aria-pressed`, String(b.dataset.v === state.theme));
+  for (const b of document.querySelectorAll(`.sw`)) b.setAttribute(`aria-pressed`, String(b.dataset.v === state.pair || b.dataset.v === state.tile));
+  const svg = $(`.home svg`).cloneNode(true); svg.setAttribute(`xmlns`, `http://www.w3.org/2000/svg`); svg.querySelector(`rect`).setAttribute(`style`, `fill:` + colours[state.pair]);
+  $(`link[rel=icon]`).href = `data:image/svg+xml,` + encodeURIComponent(svg.outerHTML);
+}
+function set(k, v) { state[k] = v; keep(k, v); paint(); draw(true); }
+function swatch(box, key, value) {
+  const b = document.createElement(`button`); b.type = `button`; b.className = `sw`; b.dataset.v = value;
+  const s = document.createElement(`span`); b.append(s, tr(names[value])); spoken.push(() => { b.lastChild.textContent = tr(names[value]); });
+  if (key === `pair`) b.style.setProperty(`--c`, colours[value]);
+  else { b.classList.add(`t`); if (patterns[value]) b.style.setProperty(`--m`, `url(${patterns[value]})`); else s.dataset.plain = ``; }
+  b.onclick = () => { if (key === `tile` && ![`chat`, `thread`, `board`].includes(view)) act.chat(`family`); set(key, value); }; box.append(b);
+}
+for (const c of Object.keys(colours)) swatch($(`#pairs`), `pair`, c);
+for (const t of [`plain`, ...Object.keys(patterns)]) swatch($(`#tiles`), `tile`, t);
+for (const b of $(`#theme`).children) b.onclick = () => set(`theme`, b.dataset.v);
+paint(); draw();
+// The fixed words: read the page's own source in the other language and copy its text and labels onto what is here.
+function copy(from, to) {
+  if (from.nodeType === 3) { if (to.nodeValue !== from.nodeValue) to.nodeValue = from.nodeValue; return; }
+  if (from.nodeType !== 1) return;
+  for (const a of [`aria-label`, `aria-current`, `href`]) if (from.hasAttribute(a)) to.setAttribute(a, from.getAttribute(a));
+  if (from.id === `lang`) to.setAttribute(`style`, from.getAttribute(`style`));
+  if (from.hasAttribute(`data-dyn`) || from.tagName.toLowerCase() === `svg`) return;
+  from.childNodes.forEach((n, i) => copy(n, to.childNodes[i]));
+}
+function speak(to) {
+  if (to === lang) return;
+  lang = to; root.lang = to;
+  const page = new DOMParser().parseFromString(tr(source), `text/html`);
+  const live = [...document.body.children].filter((e) => e.tagName !== `SCRIPT`);
+  [...page.body.children].forEach((n, i) => copy(n, live[i]));
+  document.title = tr(`[[Gom: một chỗ nhỏ để cùng nhau trò chuyện||Gom: a small place where people chat]]`);
+  for (const again of spoken) again();
+  draw(true);
+  // The address follows, so that a reload or a copied link gives the same language. A page opened from disk cannot.
+  try { history.replaceState(null, ``, new URL(to === `en` ? `en/index.html` : `../index.html`, location.href)); } catch { /* from disk */ }
+}
+for (const a of $(`#lang`).children) a.addEventListener(`click`, (e) => { e.preventDefault(); speak(a.lang); });
+const doors = $(`.doors`);
+const openDoors = () => { doors.classList.remove(`go`); void doors.offsetWidth; doors.classList.add(`go`); };
+$(`.gate`).onclick = openDoors; openDoors();
+$(`.home`).onclick = () => location.reload();
+// The newest release is asked for when the page opens, so publishing one needs no change here. No answer leaves the plain link.
+fetch(`https://api.github.com/repos/%REPO%/releases/latest`).then((r) => (r.ok ? r.json() : null)).then((release) => {
+  const version = release?.tag_name?.replace(/^v/, ``);
+  if (!version) return;
+  const show = () => { $(`#latest`).textContent = tr(`[[Mới nhất: bản ||Latest: version ]]`) + version; };
+  show(); spoken.push(show);
+}).catch(() => {});
+</script>
+</body>
+</html>
