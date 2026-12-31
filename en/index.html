@@ -429,7 +429,7 @@ function speak(to) {
   for (const again of spoken) again();
   draw(true);
   // The address follows, so that a reload or a copied link gives the same language. A page opened from disk cannot.
-  try { history.replaceState(null, ``, new URL(to === `en` ? `en/index.html` : `../index.html`, location.href)); } catch { /* from disk */ }
+  try { history.replaceState(null, ``, new URL(to === `en` ? `en/` : `../`, location.href)); } catch { /* from disk */ }
 }
 for (const a of $(`#lang`).children) a.addEventListener(`click`, (e) => { e.preventDefault(); speak(a.lang); });
 const doors = $(`.doors`);
