@@ -49,6 +49,26 @@ header { display: flex; align-items: center; gap: 8px; padding-top: 10px; }
 h1 { font-size: clamp(30px, 6vw, 52px); line-height: 1.3; max-width: 13em; margin: 0 auto; text-wrap: balance; }
 .say { max-width: 33em; margin: 10px auto 20px; color: var(--muted); text-wrap: balance; }
 .ask { display: inline-flex; align-items: center; min-height: 48px; padding: 0 32px; border-radius: 24px; background: var(--btn); color: #fff; font-weight: 600; text-decoration: none; }
+.pill-link { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 20px; border-radius: 999px; background: var(--soft); color: var(--text); font-weight: 600; font-size: 14px; text-decoration: none; }
+.cta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
+.cta .pill-link { min-height: 48px; padding: 0 28px; font-size: 16px; }
+.policy { align-self: flex-end; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 2px 0 10px; padding: 6px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--link); font-size: 14px; font-weight: 600; line-height: 1.35; text-decoration: none; }
+.policy .i { width: 18px; height: 18px; }
+/* Every control answers: a change under the pointer where there is one, and a small give when pressed. */
+.ask, .pill-link, .policy, .seg > *, .home svg, .try button, .sw span, .chip, .copy, footer a { transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s, filter .15s, outline-color .15s, scale .15s, rotate .15s, translate .15s; }
+:where(a, button:not(.gate)):active { scale: .96; }
+@media (hover: hover) {
+  .ask:hover { filter: brightness(1.12); box-shadow: 0 8px 20px -10px var(--btn); translate: 0 -1px; }
+  .pill-link:hover { background: color-mix(in srgb, var(--soft), var(--link) 18%); }
+  .policy:hover { border-color: var(--link); background: var(--wall); }
+  .policy:hover .go { translate: 3px 0; }
+  .seg > [aria-pressed=false]:hover, .seg > [aria-current=false]:hover { color: var(--text); background: rgb(128 128 128 / .16); }
+  .home:hover svg { rotate: -6deg; }
+  .sw[aria-pressed=false]:hover span { outline-color: var(--muted); }
+  footer a:hover { text-decoration-thickness: 2px; }
+}
+.ask:active { filter: brightness(.92); box-shadow: none; translate: 0 0; }
+.go { transition: translate .15s; }
 .floor { padding: 8px 0 0; }
 .app { position: relative; isolation: isolate; }
 .app.walled { background: var(--wall); }
@@ -132,17 +152,18 @@ section.col { padding-top: 40px; }
 .who p { color: var(--muted); font-size: 15px; } h3 { font-size: 16px; }
 .talkcol { display: flex; flex-direction: column; gap: 6px; max-width: 632px; }
 .talkcol .msg { cursor: default; user-select: text; }
-.more { align-self: center; text-align: center; color: var(--link); font-weight: 600; margin-top: 10px; font-size: 15px; }
 .talkcol .ask { align-self: center; margin-top: 20px; }
 .qr { display: none; }
 footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 20px 16px 32px; text-align: center; color: var(--muted); font-size: 14px; display: flex; flex-direction: column; gap: 6px; align-items: center; }
 footer a { color: var(--link); font-weight: 600; }
 a.li { color: inherit; text-decoration: none; }
-@media (min-width: 1280px) { .qr { display: block; position: fixed; right: 16px; bottom: 16px; width: 112px; padding: 8px; background: #fff; border-radius: 16px; color: #26231F; font-size: 11px; text-align: center; line-height: 1.3; } .qr svg { width: 100%; height: auto; display: block; } }
+.qr svg { width: 100%; height: auto; display: block; }
+@media (min-width: 821px) { .qr { display: block; width: 128px; margin: 32px auto 0; padding: 8px; background: #fff; border-radius: 16px; color: #26231F; font-size: 11px; text-align: center; line-height: 1.3; } }
+@media (min-width: 1280px) { .qr { position: fixed; right: 16px; bottom: 16px; width: 112px; margin: 0; } }
 @media (max-width: 820px) { .room { grid-template-columns: minmax(0, 420px); } .side { order: 2; } .try .list { display: flex; gap: 6px; overflow-x: auto; } .try button { width: auto; flex: none; } .try small { display: none; } .who { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .long { display: none; } .short { display: inline; } .home { font-size: 0; } .home svg { width: 40px; height: 40px; }
   .device { padding: 8px; border-radius: 40px; } .screen { height: 620px; border-radius: 33px; } .room { gap: 14px; } }
-@media (prefers-reduced-motion: reduce) { .doors { display: none; } .seg::before { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .doors { display: none; } .seg::before { transition: none; } *, *::before, *::after { transition: none !important; } :where(a, button):active { scale: 1; } }
 </style>
 </head>
 <body>
@@ -162,8 +183,7 @@ a.li { color: inherit; text-decoration: none; }
 <div class="hero col">
   <h1>[[Một chỗ nhỏ để cùng nhau trò chuyện||A small place where people chat]]</h1>
   <p class="say">[[Gom được viết và host trên server của cùng một người. Gia đình, bạn bè, và những hội nhỏ chung đam mê đều có chỗ ở đây.||Gom is written and hosted by the same person. Family, friends and small groups who share a niche all have a spot here.]]</p>
-  <a class="ask" href="%JOIN%">[[Xin tham gia||Ask to join]]</a>
-  <p style="margin-top:12px"><a class="pill-link" href="setup/" style="display:inline-flex;align-items:center;min-height:40px;padding:0 20px;border-radius:999px;background:var(--soft);color:var(--text);font-weight:600;font-size:14px;text-decoration:none">[[Cài đặt||Set up]]</a></p>
+  <div class="cta"><a class="ask" href="%JOIN%">[[Xin tham gia||Ask to join]]</a><a class="pill-link" href="setup/">[[Cài đặt||Set up]]</a></div>
 </div>
 <div class="floor">
   <div class="room">
@@ -194,9 +214,9 @@ a.li { color: inherit; text-decoration: none; }
   <div class="msg me">[[Không. Không quảng cáo, không theo dõi, không bán cho ai.||No. No ads, no tracking, nothing sold.]]</div>
   <div class="msg">[[Tin nhắn có riêng tư không?||Are my messages private?]]</div>
   <div class="msg me">[[Tin riêng và tin nhóm được mã hóa đầu cuối, nhưng phần này chưa có ai bên ngoài kiểm tra. Người chạy server vẫn thấy ai nhắn trong cuộc nào, lúc nào.||Private and group messages are end-to-end encrypted, though nobody outside has reviewed it. Whoever runs the server still sees who wrote where, and when.]]</div>
+  <a class="policy" href="%PRIVACY%"><svg class="i" viewBox="0 0 24 24"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg><span>[[Cuộc gọi, sao lưu, dịch vụ bên ngoài: xem chính sách quyền riêng tư||Calls, backups, outside services: read the privacy policy]]</span><svg class="i go" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   <div class="msg">[[Xài trên máy nào?||What does it run on?]]</div>
   <div class="msg me">[[Trình duyệt, Linux và Android (đang thử nghiệm).||A browser, Linux and Android (in testing).]]</div>
-  <a class="more" href="%PRIVACY%">[[Cuộc gọi, sao lưu, dịch vụ bên ngoài: xem chính sách quyền riêng tư||Calls, backups, outside services: read the privacy policy]]</a>
   <a class="ask" href="%JOIN%">[[Xin tham gia||Ask to join]]</a>
 </section>
 </main>

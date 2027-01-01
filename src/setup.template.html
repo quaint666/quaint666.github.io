@@ -9,18 +9,28 @@
 <link rel="alternate" hreflang="vi" href="%BASE%setup/">
 <link rel="alternate" hreflang="en" href="%BASE%en/setup/">
 <style>%STYLE%
-.guide { max-width: 640px; margin: 0 auto; padding: 0 16px; }
-.guide h1 { font-size: clamp(28px, 6vw, 40px); margin: 28px 0 8px; }
-.guide h2 { font-size: 20px; margin: 0 0 8px; }
-.guide h3 { font-size: 16px; margin: 14px 0 4px; }
-.guide .card { margin: 16px 0; padding: 18px; }
-.guide ul { padding-left: 20px; } .guide li { margin: 6px 0; }
-.guide code { display: block; background: var(--soft); border-radius: 12px; padding: 10px 12px; margin: 8px 0; font-size: 14px; overflow-wrap: anywhere; user-select: all; }
-.guide header, header.guide { gap: 8px; }
-.pill-link { display: inline-flex; align-items: center; min-height: 40px; padding: 0 20px; border-radius: 999px; background: var(--soft); color: var(--text); font-weight: 600; font-size: 14px; text-decoration: none; }
-.lede { color: var(--muted); }
+html { scroll-behavior: smooth; }
+.guide { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+.intro { text-align: center; padding: 28px 0 8px; }
+.intro h1 { font-size: clamp(30px, 6vw, 44px); }
+.lede { color: var(--muted); max-width: 30em; margin: 8px auto 18px; text-wrap: balance; }
+.jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.guide .card { margin: 18px 0; padding: 22px; scroll-margin-top: 12px; }
+.guide h2 { display: flex; align-items: center; gap: 12px; font-size: 21px; margin: 0 0 10px; }
+.num { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--btn); color: #fff; font-size: 16px; }
+.guide h3 { font-size: 16px; margin: 18px 0 6px; padding-top: 14px; border-top: 1px solid var(--line); }
+.guide h2 + h3 { border-top: 0; padding-top: 0; margin-top: 0; }
+.guide ul { padding-left: 20px; } .guide li { margin: 7px 0; } .guide li::marker { color: var(--link); }
+.start { text-align: center; } .start h2 { justify-content: center; } .start p { max-width: 32em; margin: 0 auto 16px; }
+.center { display: flex; justify-content: center; margin: 14px 0 4px; }
+.code { display: flex; align-items: center; gap: 8px; background: var(--soft); border-radius: 14px; padding: 6px 6px 6px 14px; margin: 8px 0 12px; }
+.code code { flex: 1; min-width: 0; font-size: 14px; overflow-wrap: anywhere; user-select: all; }
+.copy { flex: none; min-height: 40px; padding: 0 16px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--link); }
+@media (hover: hover) { .copy:hover { border-color: var(--link); background: var(--wall); } }
+.phone { width: 100%; max-width: 260px; margin: 22px auto 4px; padding: 8px; border-radius: 40px; background: #17191A; box-shadow: inset 0 0 0 2px #4A4F52, 0 24px 48px -28px rgb(0 0 0 / .55); }
+.phone img { display: block; width: 100%; height: auto; border-radius: 32px; }
+@media (min-width: 640px) { .split { display: grid; grid-template-columns: 1fr 240px; gap: 22px; align-items: center; } .split .phone { margin: 0; } }
 </style>
-<style>.shot { display: block; width: 100%; max-width: 280px; height: auto; margin: 12px auto; border-radius: 18px; border: 1px solid rgb(128 128 128 / .35); }</style>
 </head>
 <body>
 <div class="gate" aria-hidden="true"></div>
@@ -35,44 +45,54 @@
   </div>
 </header>
 <main class="guide">
+  <div class="intro">
   <h1>[[Cài đặt Gom||Set up Gom]]</h1>
   <p class="lede">[[Mở Gom trên trình duyệt, hoặc cài ứng dụng trên máy tính hoặc điện thoại.||Open Gom in your browser, or install the app on your computer or phone.]]</p>
-  <section class="card">
+    <nav class="jump" aria-label="[[Các mục||Sections]]">
+      <a class="pill-link" href="#browser">[[Trình duyệt||Browser]]</a>
+      <a class="pill-link" href="#desktop">[[Máy tính||Desktop]]</a>
+      <a class="pill-link" href="#phone">[[Điện thoại||Mobile]]</a>
+      <a class="pill-link" href="#notify">[[Thông báo||Notifications]]</a>
+    </nav>
+  </div>
+  <section class="card start">
     <h2>[[Trước tiên||First]]</h2>
     <p>[[Bấm "Xin tham gia", tạo tài khoản và ghi chú để gomowner biết bạn là ai, rồi đợi để được duyệt.||Press "Ask to join", make an account, leave a note so gomowner knows who you are, then wait to be approved.]]</p>
-    <p style="margin-top:10px"><a class="ask" href="%JOIN%">[[Xin tham gia||Ask to join]]</a></p>
-    <img class="shot" src="%SHOT_JOIN%" width="390" height="780" alt="[[Trang Xin tham gia Gom||The page for asking to join Gom]]">
+    <p><a class="ask" href="%JOIN%">[[Xin tham gia||Ask to join]]</a></p>
+    <div class="phone"><img src="%SHOT_JOIN%" width="390" height="780" alt="[[Trang Xin tham gia Gom||The page for asking to join Gom]]"></div>
   </section>
-  <section class="card">
-    <h2>[[1. Trình duyệt||1. Browser]]</h2>
+  <section class="card" id="browser">
+    <h2><span class="num">1</span>[[Trình duyệt||Browser]]</h2>
     <ul>%WEB%</ul>
     <h3>%IPHONE_HEADING%</h3>
     <ul>%IPHONE%</ul>
   </section>
-  <section class="card">
-    <h2>[[2. Máy tính||2. Desktop]]</h2>
+  <section class="card" id="desktop">
+    <h2><span class="num">2</span>[[Máy tính||Desktop]]</h2>
     <h3>Linux</h3>
     <p>[[Chạy dòng này trong cửa sổ dòng lệnh:||Run this line in a terminal:]]</p>
-    <code>curl -fsSL https://quaint666.github.io/gom/install.sh | sh</code>
+    <div class="code"><code>curl -fsSL https://quaint666.github.io/gom/install.sh | sh</code><button class="copy" type="button" data-done="[[Đã chép||Copied]]">[[Chép||Copy]]</button></div>
     <p>[[Mở lần đầu thì nhập địa chỉ:||On first opening, enter this address:]]</p>
-    <code>%JOIN%</code>
-    <p><a class="pill-link" href="https://quaint666.github.io/gom/">[[Cách khác để cài||Other ways to install]]</a></p>
+    <div class="code"><code>%JOIN%</code><button class="copy" type="button" data-done="[[Đã chép||Copied]]">[[Chép||Copy]]</button></div>
+    <p class="center"><a class="pill-link" href="https://quaint666.github.io/gom/">[[Cách khác để cài||Other ways to install]]</a></p>
     <h3>Windows</h3>
     <p>[[Dùng Gom ngay trên trình duyệt, xem mục 1.||Use Gom in your browser: see section 1.]]</p>
   </section>
-  <section class="card">
-    <h2>[[3. Điện thoại||3. Mobile]]</h2>
+  <section class="card" id="phone">
+    <h2><span class="num">3</span>[[Điện thoại||Mobile]]</h2>
     <p>[[Ứng dụng Android đang thử nghiệm nội bộ. Bạn xin tham gia trên web trước; được duyệt rồi thì nhắn mình địa chỉ Gmail bạn dùng trên Google Play, mình thêm vào và gửi đường dẫn cài.||The Android app is in internal testing. Ask to join on the web first. Once approved, send me the Gmail address you use on Google Play, and I'll add you and send the install link.]]</p>
   </section>
-  <section class="card">
+  <section class="card" id="notify">
     <h2>[[Không nhận được thông báo?||No notifications?]]</h2>
-    <img class="shot" src="%SHOT_NOTIFY%" width="390" height="560" alt="[[Cài đặt thông báo trong Gom||Notification settings in Gom]]">
+    <div class="split">
     <ul>
       <li>[[Trong Gom, vào Cài đặt › Thông báo và bật.||In Gom, turn them on under Settings › Notifications.]]</li>
       <li>[[Trình duyệt đã chặn: bấm biểu tượng cạnh địa chỉ trang, chọn Cho phép.||Blocked by the browser: press the icon beside the address and choose Allow.]]</li>
       <li>[[iPhone: mở Gom từ biểu tượng trên màn hình chính, không phải từ Safari.||iPhone: open Gom from its Home Screen icon, not from Safari.]]</li>
       <li>[[Android: đặt pin của ứng dụng thành Không hạn chế.||Android: set the app's battery use to Unrestricted.]]</li>
     </ul>
+    <div class="phone"><img src="%SHOT_NOTIFY%" width="390" height="560" alt="[[Cài đặt thông báo trong Gom||Notification settings in Gom]]"></div>
+    </div>
   </section>
 </main>
 <footer><a class="pill-link" href="[[../||../]]">[[Về trang chính||Back to the front page]]</a></footer>
@@ -82,6 +102,13 @@ const show = (v) => { root.dataset.theme = v; theme.style.setProperty(`--at`, v 
 let kept = null;
 try { kept = localStorage.getItem(`gom-page-theme`); } catch { /* storage refused: the system's choice stands */ }
 show(kept ?? (matchMedia(`(prefers-color-scheme: dark)`).matches ? `dark` : `light`));
+for (const b of document.querySelectorAll(`.copy`)) {
+  const words = b.textContent;
+  b.onclick = async () => {
+    try { await navigator.clipboard.writeText(b.previousElementSibling.textContent); } catch { return; /* refused: the line is still there to select */ }
+    b.textContent = b.dataset.done; setTimeout(() => { b.textContent = words; }, 2000);
+  };
+}
 for (const b of theme.children) b.onclick = () => { show(b.dataset.v); try { localStorage.setItem(`gom-page-theme`, b.dataset.v); } catch { /* private window */ } };
 </script>
 </body>
