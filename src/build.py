@@ -15,7 +15,7 @@ BASE = site_values['BASE']
 def uri(path, mime):
     return f'data:{mime};base64,' + base64.b64encode(path.read_bytes()).decode()
 
-tiles = ['men', 'tiles', 'terrazzo', 'chanh', 'nonla', 'banhchung', 'drum', 'lotus', 'blossom', 'dao', 'rice']
+tiles = ['men', 'tiles', 'terrazzo', 'chanh', 'nonla', 'banhchung', 'drum', 'lotus', 'blossom', 'dao', 'lixi', 'rice']
 stickers = ['1f602', '1f970', '1f60d', '1f44d', '1f389', '1f62d', '1f431', '1f35c']
 qr = subprocess.run(['node', '--input-type=module', '-e', f"import {{ encodeQR }} from 'qr'; process.stdout.write(encodeQR('{BASE}', 'svg', {{ border: 1 }}));"],
                     cwd=gom / 'src/Gom.Web', capture_output=True, text=True, check=True).stdout
@@ -63,6 +63,8 @@ items = lambda rows: ''.join(f'<li>{html.escape(row, quote=False)}</li>' for row
 for n, (lang, out) in enumerate([('vi', 'setup/index.html'), ('en', 'en/setup/index.html')]):
     page = re.sub(r'\[\[((?:(?!\[\[).)*?)\|\|(.*?)\]\]', lambda m: m.group(n + 1), setup, flags=re.S)
     values.update(STYLE=fill(style), LOGO=logo, WEB=items(words[lang]['web']), IPHONE=items(words[lang]['iphone']['items']),
-                  IPHONE_HEADING=words[lang]['iphone']['heading'])
+                  IPHONE_HEADING=words[lang]['iphone']['heading'],
+                  # Taken from a local Gom with made-up accounts.
+                  SHOT_JOIN=uri(assets / f'setup/{lang}-join.png', 'image/png'), SHOT_NOTIFY=uri(assets / f'setup/{lang}-notify.png', 'image/png'))
     (site / out).parent.mkdir(parents=True, exist_ok=True)
     (site / out).write_text(fill(page), encoding='utf-8')
